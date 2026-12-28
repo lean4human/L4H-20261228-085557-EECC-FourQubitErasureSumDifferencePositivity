@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5964d887b88e93cb2b861997469866f9aceb4398acd569ca4d5c2ede15d4a1a3",
+      "source": {
+        "revision": "c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
+        "path": "README.md",
+        "sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394",
+        "authors": [
+          "Jagrit Vats"
+        ],
+        "locator": "Section 4, Conjecture 4.1 on positivity, paper.tex lines 163 to 167",
+        "prior_credit": "Vats proved a two-site spectral comparison and computed the decomposition threshold of the Choi matrix. Zhang and Cui treated four-qubit output majorization. Balfagón established a single-block replacement bound with a stability term. Each of the latter two works covers the separate single-site spectral bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every four-qubit density matrix $\\rho$, does the sum of the six two-site erasures dominate the sum of the four one-site erasures in positive semidefinite order, $T_2(\\rho)-T_1(\\rho)\\succeq 0$?",
+          "title": "Positivity of the difference of two-site and one-site erasure sums on four qubits",
+          "value": "It would decide whether these elementary partial traces give an indecomposable positive map capable of detecting entanglement with positive partial transpose."
+        },
+        "zh": {
+          "statement": "对任意四量子比特密度矩阵 $\\rho$，六种双点擦除的结果之和是否在半正定序下大于或等于四种单点擦除的结果之和，即 $T_2(\\rho)-T_1(\\rho)\\succeq 0$？",
+          "title": "四量子比特双点与单点擦除算子和之差的正性",
+          "value": "这将判定这些简单的偏迹运算能否构成一个不可分解的正映射，用来检测偏转置为正的纠缠态。"
+        }
+      }
+    }
+  }
 }

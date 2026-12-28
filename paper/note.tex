@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Positivity of the difference of two-site and one-site erasure sums on four qubits},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Four-qubit erasure operators; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Positivity of the difference of two-site and one-site\\ erasure sums on four qubits}
+\author{Haobo Ma\\\small ORCID 0009-0008-4944-977X
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every four-qubit state, the sum of all two-site erasures dominates
+the sum of all one-site erasures in positive semidefinite order. This
+answers Conjecture~4.1 of Vats. We first show that a negative eigenvalue
+would have an eigenvector whose bilinear pairing with itself under the
+four-qubit spin flip vanishes. On such a vector, an identity for ordinary
+squares of Pauli matrix elements bounds the only negative term in a
+second identity for squared moduli. We give a Lean proof for arbitrary
+complex density matrices.
+\end{abstract}
+
+\section{Introduction}
+
+An erasure discards a subsystem and puts the identity in its place.
+Discarding two sites instead of one changes both the spectrum and
+the eigenspaces of the resulting sum. The question here is whether
+the expectation increases on \emph{each} test vector. Separate
+comparisons of the ordered spectra with those for a product input
+leave this question open.
+
+Let $V=\{0,1,2,3\}$ and $\mathcal H=(\mathbb C^2)^{\otimes 4}$.
+For $S\subseteq V$, let $D_S$ take the partial trace over $S$ and
+insert the unnormalized identity at exactly those positions, keeping
+the tensor order. Write $D_i=D_{\{i\}}$ and set
+\[
+ T_m=\sum_{\substack{S\subseteq V\\ |S|=m}}D_S,\qquad
+ \Phi=T_2-T_1.
+\]
+The sums contain six and four terms respectively. There is no
+averaging. Vats \cite[Sections~2 and~4]{vats} found a reflection
+identity for $\Phi$ and computed its Choi matrix. The latter has a
+negative eigenvalue, which rules out complete positivity. Ordinary
+positivity, asked in \cite[Conjecture~4.1]{vats}, requires the
+following assertion.
+
+\begin{theorem}\label{thm:main}
+For every positive semidefinite operator $\rho$ on $\mathcal H$,
+\[
+                 T_2(\rho)-T_1(\rho)\succeq 0 .
+\]
+In particular this holds for every density matrix.
+\end{theorem}
+
+The order can be tight. For $\rho=|0000\rangle\langle0000|$, the
+diagonal entry of $D_S(\rho)$ at a binary word is one precisely when
+$S$ contains its support. Thus $\Phi(\rho)$ is diagonal with entries
+$2,2,1,0,0$ at respective Hamming weights $0,1,2,3,4$.
+
+\section{Main result}
+
+Write $u^*$ for conjugate transpose and $u^{\mathsf T}$ for ordinary
+transpose. Put
+\[
+ J_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ J=J_0^{\otimes4},\qquad b(v)=v^{\mathsf T}Jv .
+\]
+Here $J=J^{\mathsf T}=J^{-1}$. Our first step uses the reflection in
+\cite[Section~2]{vats} on the output of the map.
+
+\begin{lemma}\label{lem:reflection}
+Let $H=\Phi(uu^*)$. If $Hv=rv$ and $r<0$, then $b(v)=0$.
+\end{lemma}
+\begin{proof}
+On one site $J_0 M^{\mathsf T}J_0^{\mathsf T}
+=(\operatorname{Tr}M)I-M$. Thus $\Theta(M)=JM^{\mathsf T}J$
+is the product of the four commuting maps $D_i-\mathrm{id}$.
+Since $D_i^2=2D_i$, we have
+\[
+ D_S\Theta=D_S\prod_{i\notin S}(D_i-\mathrm{id}).
+\]
+In the expansion, each $D_R$ with $|R|=k\ge m$ occurs in $T_m\Theta$
+with coefficient $(-1)^{4-k}\binom{k}{m}$. In particular
+\[
+ T_2\Theta=T_2-3T_3+6T_4,\qquad
+ T_1\Theta=-T_1+2T_2-3T_3+4T_4 .
+\]
+Subtracting and using commutation gives
+$\Phi+\Theta\Phi=2T_4$. Since $T_4(uu^*)=\|u\|^2 I$, we obtain
+\[
+              JH+H^{\mathsf T}J=2\|u\|^2 J .
+\]
+Multiplying by $v^{\mathsf T}$ and $v$ gives
+$(r-\|u\|^2)b(v)=0$. The first factor is strictly negative.
+\end{proof}
+
+Let $\mathcal P_k$ be the strings of four matrices chosen from
+$I,X,Y,Z$ with exactly $k$ nonidentity entries, using the Hermitian
+Pauli matrices. The code uses $-Y$ in place of $Y$, a sign that
+cancels in both kinds of squares. For arbitrary $u,v\in\mathcal H$ define
+\[
+ c=v^*u,\qquad a_P=v^*Pu,\qquad
+ L_k=\sum_{P\in\mathcal P_k}|a_P|^2,\qquad
+ B_k=\sum_{P\in\mathcal P_k}a_P^2 .
+\]
+Thus $L_0=|c|^2$ and $B_0=c^2$. Keeping the complex phases in $B_k$
+is essential.
+
+\begin{lemma}\label{lem:two}
+For all $u,v$, the following identities hold.
+\begin{align}
+ 4v^*\Phi(uu^*)v &= L_2+L_1-2|c|^2, \label{eq:mod}\\
+ B_2-B_1-2c^2 &= 4b(u)\overline{b(v)}. \label{eq:sq}
+\end{align}
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:mod} uses the coefficients of the Choi matrix
+in \cite[Theorem~4.2]{vats}. To check the normalization directly,
+the one-site identity $\sum_{P=I,X,Y,Z}PMP^*=2(\operatorname{Tr}M)I$
+gives
+\[
+ 4v^*T_2(uu^*)v=L_2+3L_1+6L_0,\qquad
+ 2v^*T_1(uu^*)v=L_1+4L_0 .
+\]
+A string of weight one occurs in exactly three two-site sets. The
+identity string occurs in all six. Subtracting gives~\eqref{eq:mod}.
+
+For~\eqref{eq:sq} use two copies of $\mathcal H$. The use of local
+swaps in Zhang and Cui's treatment of four-qubit majorization
+\cite[Sections~3 and~4]{zhang} suggested looking at the same
+matrix elements on two identical copies. Here the two input vectors
+are both $u$ and the two test vectors are both $v$.
+Let $F_i$ swap the two copies at site $i$, and put
+$W_m=\sum_{|S|=m}\prod_{i\in S} F_i$.
+On a pair of qubits the swap $F$ satisfies
+\[
+ X\otimes X+Y\otimes Y+Z\otimes Z=2F-I .
+\]
+This follows by applying both sides to the four basis vectors.
+Consequently $B_1$ and $B_2$ are the matrix elements with ket
+$u\otimes u$ and bra $(v\otimes v)^*$ of
+\[
+ 2W_1-4I \quad\text{and}\quad 4W_2-6W_1+6I ,
+\]
+respectively. The operator for $B_2-B_1-2c^2$ is therefore
+$4(W_2-2W_1+2I)$. On $u\otimes u$ the full swap acts as the
+identity, so complementary subsets act identically. In particular
+$W_3$ acts as $W_1$ and $W_4$ acts as $I$. Hence
+\[
+ (W_2-2W_1+2I)(u\otimes u)
+   =\prod_{i\in V}(I-F_i)(u\otimes u).
+\]
+Each factor $I-F_i$ is the outer product of the unnormalized vector
+$|01\rangle-|10\rangle$ with itself. Grouping the first and second
+copies together gives the outer product of
+$\sum_{x,y}J_{xy}|x\rangle\otimes|y\rangle$ with itself.
+Its matrix element is $b(u)\overline{b(v)}$, proving~\eqref{eq:sq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every positive semidefinite matrix is a finite sum of matrices
+$uu^*$. Linearity reduces the assertion to these inputs. Suppose
+the Hermitian matrix $H=\Phi(uu^*)$ has a negative eigenvalue with
+nonzero eigenvector $v$. Lemma~\ref{lem:reflection} makes the
+right-hand side of~\eqref{eq:sq} vanish. It follows that
+\[
+        2|c|^2=|B_2-B_1|\le |B_2|+|B_1|\le L_2+L_1 .
+\]
+Equation~\eqref{eq:mod} now gives $v^*Hv\ge0$, contradicting
+$v^*Hv=r\|v\|^2<0$. This also covers $c=0$ without any division.
+\end{proof}
+
+\section{Formal verification and contributions}
+
+The \href{https://github.com/lean4human/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity/blob/cc79f6016c4361f177a9ad5c03c83a8e12add988/lean/targets/proposition/Target.lean}{frozen Lean statement}
+uses functions from four sites to two symbols as basis indices.
+On each term of an erasure, the row and column must agree on the
+erased sites. The sum runs over one common replacement for these
+sites, exactly the partial trace above. The formalization proves
+Theorem~\ref{thm:main} before specializing to trace one in the
+\href{https://github.com/ElonSG/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity/blob/d43ca02993e77a33b7a68563e295ccdafe258b9b/lean/proofs/proposition/Solution.lean}{solution file}.
+In the \href{https://github.com/ElonSG/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity/tree/d43ca02993e77a33b7a68563e295ccdafe258b9b/lean/proofs/proposition/Modules}{proof modules},
+\texttt{Spin} proves Lemma~\ref{lem:reflection}.
+\texttt{Pauli}, \texttt{Forms} and \texttt{Estimate} derive the two
+identities by contracting indices. For example, exchanging the two
+input indices in the signed contraction implements the complementary
+swap argument. Lean 4.35.0 checked the statement and proof locally.
+The formal repository verdict was pending at submission.
+
+\paragraph{Methods and contributions.}
+Haobo Ma used Codex (GPT-6) through Lean4Human to select the question,
+develop the argument, formalize it, check the proof and write this
+note. The agent automated these steps using Lean4Human Auto, Prove
+and PR Paper 2.18.9. Vats posed the problem and established the
+reflection and Choi identities. The proof here combines the
+eigenvector consequence of reflection with the signed square identity.
+
+The Omega Institute's research workflow used the same agent to check
+the two contraction formulas and prove positivity for the exact
+erasure definitions. This was one joint investigation. The Omega
+Institute is a project of ChronoAI Pte. Ltd., Singapore, without
+separate legal personality. Lean4Human provides the topic and formal
+checks. These checks give no general endorsement or guarantee of priority.
+
+\paragraph{Responsibility and corrections.}
+The authors share academic responsibility. Haobo Ma (GitHub
+\href{https://github.com/ElonSG}{ElonSG}) is the submitting and
+corresponding author, confirms the right to submit and is responsible
+for fidelity, attribution and corrections through the
+\href{https://github.com/lean4human/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity/issues}{topic repository}.
+Lean4Human is authorized to publish the PDF and source through its
+Zenodo account under CC BY 4.0.
+
+\begin{thebibliography}{9}
+\bibitem{vats}
+J. Vats, \emph{The Weight-Two Erasure Sector of the Four-Qubit
+Depolarizing Majorization Conjecture}, version 1.1.0, 5 December 2026.
+\href{https://github.com/jagritvats/quantum-channel-majorization/blob/63cc7994bd3b69c6b6f47cb70f8c046d52fc2a43/paper.tex#L65-L76}{Spin flip}
+and \href{https://github.com/jagritvats/quantum-channel-majorization/blob/63cc7994bd3b69c6b6f47cb70f8c046d52fc2a43/paper.tex#L159-L199}{Section 4}.
+\href{https://zenodo.org/records/24866749}{doi:10.5281/zenodo.24866749}.
+
+\bibitem{zhang}
+X. Zhang and Z. Cui, \emph{Exact output majorization for four qubits},
+Physics Commons PC-90258, 18 December 2026.
+\href{https://github.com/DelicateNorman/pc-90258/blob/7f06d0aef3671461775953711c37a7ac7211a013/proof.pdf}{Sections 3 and 4, pp.~2--3}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and ChronoAI Pte. Ltd.
+Licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"Positivity of the difference of two-site and one-site erasure sums on four qubits","abstract":"For every four-qubit state, the sum of all two-site erasures dominates the sum of all one-site erasures in positive semidefinite order. This answers Conjecture 4.1 of Vats. A negative eigenvalue would have an eigenvector with zero bilinear spin pairing. On that vector an identity for ordinary squares of Pauli matrix elements bounds the only negative term in a second identity for squared moduli. We give a Lean proof for arbitrary complex density matrices.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Codex through Lean4Human to select the question, derive the spin and ordinary-square argument, formalize it, check the proof and prepare this note. Corresponding author for fidelity, attribution and corrections."}],"project_contribution":"Through the same automated research workflow, checked the Pauli contractions and the spectral reduction and formalized positivity for the exact four-qubit erasure definitions.","ai_use":"Haobo Ma used Codex (GPT-6) with Lean4Human Auto, Prove and PR Paper 2.18.9. The agent automatically selected the topic, checked the sources, developed the proof, wrote and recompiled the Lean files, and drafted the manuscript."}

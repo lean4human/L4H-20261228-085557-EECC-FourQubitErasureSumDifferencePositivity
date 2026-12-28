@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The all-zero label and the all-one label are distinct elements of the same space.",
+      "clause": "space",
+      "conclusion": "The matrices act on the full four-qubit space.",
+      "definitions": "A label is a function from four sites to two basis labels.",
+      "dependencies": "The finite function type supplies the computational tensor basis.",
+      "hypotheses": "The factor dimension is two at every site.",
+      "nonvacuity": "There are sixteen basis states and each contributes one diagonal coordinate.",
+      "quantifiers": "The matrix rows and columns independently range over all sixteen basis labels.",
+      "scope_and_credit": "Source equation defining the erasure operators and Section 4 use the original four tensor factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix has trace zero and falls outside this input domain.",
+      "clause": "state",
+      "conclusion": "The comparison uses the same state on the two sides.",
+      "definitions": "Positive semidefiniteness and trace one are the two density-matrix conditions.",
+      "dependencies": "Mathlib matrix positivity includes Hermiticity and the nonnegative quadratic-form condition.",
+      "hypotheses": "Mixed and pure states both satisfy the admitted condition when positive with unit trace.",
+      "nonvacuity": "The all-zero basis projector and the four-qubit GHZ projector both have trace one.",
+      "quantifiers": "The Lean implication ranges over every complex matrix on that space.",
+      "scope_and_credit": "Conjecture 4.1 quantifies over every four-qubit state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An erased coordinate mismatch gives a zero matrix entry for that subset.",
+      "clause": "double",
+      "conclusion": "This forms the unaveraged sum of the two-site erasures.",
+      "definitions": "The erased coordinates must agree across row and column, and the sum replaces them with the same assignment in both indices.",
+      "dependencies": "Fixed-cardinality finite subsets enumerate each pair once and the function subtype indexes the partial trace.",
+      "hypotheses": "The sum uses the original labels on the complement and reinserts the unnormalized identity on the erased sites.",
+      "nonvacuity": "For the all-zero input projector the all-zero diagonal coordinate receives six unit contributions.",
+      "quantifiers": "All six unordered two-element subsets and all four erased basis assignments for each subset contribute.",
+      "scope_and_credit": "Lines 49 to 53 define the weight-two sum by tracing out two sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An off-diagonal mismatch at the one erased site makes that summand vanish.",
+      "clause": "single",
+      "conclusion": "This forms the unaveraged sum of the one-site erasures.",
+      "definitions": "The same partial-trace and identity-reinsertion formula is used with a one-site subset.",
+      "dependencies": "The indexing by subset cardinality changes the number of summands while preserving the operator convention.",
+      "hypotheses": "The same density matrix is supplied to both erasure sums.",
+      "nonvacuity": "The all-zero diagonal coordinate of the single-site sum on the all-zero projector is four.",
+      "quantifiers": "All four one-element subsets and both values of each erased bit contribute.",
+      "scope_and_credit": "Lines 49 to 53 give the one-site sum. Zhang and Cui call it the triple retained-site layer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero projector gives five zero eigenvalues, so the semidefinite formulation permits equality.",
+      "clause": "order",
+      "conclusion": "Every quadratic form of the difference is nonnegative.",
+      "definitions": "The double-site sum minus the single-site sum must be positive semidefinite.",
+      "dependencies": "Both operators are formed from the same tensor-ordered input. A Choi eigenvalue tests complete positivity.",
+      "hypotheses": "The comparison concerns ordinary positivity on the four-qubit state alone.",
+      "nonvacuity": "Exact evaluation gives the identity difference on the four-qubit GHZ projector.",
+      "quantifiers": "The difference is tested on every vector of the four-qubit space.",
+      "scope_and_credit": "Section 4 states positivity as a conjecture and gives the decomposition threshold as a separate result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "648cf5e8cd6c4203a06d373dfd753c2ed562cf67bf9de64d65602414669eedae",
+  "repository": "lean4human/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity",
+  "reviewer_operation": "site-review-TQDlFOcOLbWU6l4jZAI_VwTftSJ3ne7r0shlKWlGlxA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The title and exact chapter text delimit the conjecture and one explanatory paragraph. The Lean target retains every density matrix, all erased subsets of both cardinalities, identity insertion and the semidefinite conclusion for their difference.",
+  "source_digest": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394",
+  "target_id": "proposition"
+}

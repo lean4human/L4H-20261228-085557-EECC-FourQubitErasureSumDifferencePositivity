@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5964d887b88e93cb2b861997469866f9aceb4398acd569ca4d5c2ede15d4a1a3",
-      "source": {
-        "revision": "c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
-        "path": "README.md",
-        "sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394",
-        "authors": [
-          "Jagrit Vats"
-        ],
-        "locator": "Section 4, Conjecture 4.1 on positivity, paper.tex lines 163 to 167",
-        "prior_credit": "Vats proved a two-site spectral comparison and computed the decomposition threshold of the Choi matrix. Zhang and Cui treated four-qubit output majorization. Balfagón established a single-block replacement bound with a stability term. Each of the latter two works covers the separate single-site spectral bound."
-      },
       "reading": {
         "en": {
           "statement": "For every four-qubit density matrix $\\rho$, does the sum of the six two-site erasures dominate the sum of the four one-site erasures in positive semidefinite order, $T_2(\\rho)-T_1(\\rho)\\succeq 0$?",
@@ -35,7 +23,43 @@
           "title": "四量子比特双点与单点擦除算子和之差的正性",
           "value": "这将判定这些简单的偏迹运算能否构成一个不可分解的正映射，用来检测偏转置为正的纠缠态。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero matrix is excluded as input by trace one. A mismatch on any erased site sets the entry to zero. With no erased sites the unique empty assignment recovers the input. The maximally mixed state gives scalar multiples of the identity with factors three halves and one half respectively for double and single erasures.",
+        "correspondence": {
+          "conclusion": "Positive semidefiniteness is imposed on the double erasure sum minus the single erasure sum for the same density matrix. This tests all directions, with equality allowed.",
+          "correspondence": "Relabel the four source sites in their original order starting at zero. Subsets of size two enumerate the six unordered pairs once. Subsets of size one enumerate the four individual sites. Each sum over bit assignments has one term per traced basis vector. No scalar factor is introduced. Conversely every density matrix in the Lean domain is a state in this basis. Positivity on states also gives positivity on arbitrary positive matrices by scaling a nonzero matrix by its strictly positive trace and using linearity. Zero maps to zero.",
+          "definitions": "A matrix index is a function from four sites to two basis labels. For a fixed erased set, the identity forces the row and column labels there to agree. On agreement the sum runs over all assignments on precisely that subtype. Each assignment overwrites both indices on the erased sites and leaves all other sites fixed. This is the ordinary partial trace with identity reinserted.",
+          "hypotheses": "All complex positive semidefinite matrices with trace one on the sixteen dimensional register are admitted. No assumptions on the rank, separability or purity are used. The erasure maps act on the register alone.",
+          "reviewer": "site-review-TQDlFOcOLbWU6l4jZAI_VwTftSJ3ne7r0shlKWlGlxA",
+          "scope": "The entire ordinary positivity conjecture. There is no auxiliary identity channel in this assertion. Failure of complete positivity does not by itself answer it.",
+          "source_statement": "The named conjecture in Section 4 compares the two sums defined in the introduction. The following numerical observation is explicitly inconclusive. The theorem below it evaluates a different property and the remark retains the positivity hypothesis."
+        },
+        "dependencies": "Mathlib supplies finite function types, fixed-cardinality subsets, complex matrices, trace and positive semidefiniteness. Both erasure sums are defined here.",
+        "domains": "Complex matrices indexed by all binary strings of length four, finite sets of sites, binary assignments and positive semidefinite order.",
+        "evidence": {
+          "audit_sha256": "ac186b9a363b97f7977df344759c0311e917d9772ae2e726f5d5bd277035208c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "648cf5e8cd6c4203a06d373dfd753c2ed562cf67bf9de64d65602414669eedae"
+        },
+        "nonvacuity": "The projector on the all-zero string has trace one and is positive semidefinite. For a basis string of weight zero, one, two or more, a diagonal entry counts exactly the erased subsets containing its support. The difference is two at weights zero and one, one at weight two and zero at higher weights. The zero eigenvalues show why the order allows equality.",
+        "preparer": "site-publication-c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
+        "reviewer": "site-review-TQDlFOcOLbWU6l4jZAI_VwTftSJ3ne7r0shlKWlGlxA",
+        "source_sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394",
+        "target_digest": "5964d887b88e93cb2b861997469866f9aceb4398acd569ca4d5c2ede15d4a1a3"
+      },
+      "source": {
+        "authors": [
+          "Jagrit Vats"
+        ],
+        "locator": "Section 4, Conjecture 4.1 on positivity, paper.tex lines 163 to 167",
+        "path": "README.md",
+        "prior_credit": "Vats proved a two-site spectral comparison and computed the decomposition threshold of the Choi matrix. Zhang and Cui treated four-qubit output majorization. Balfagón established a single-block replacement bound with a stability term. Each of the latter two works covers the separate single-site spectral bound.",
+        "revision": "c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
+        "sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394"
+      },
+      "state": "ready",
+      "target_digest": "5964d887b88e93cb2b861997469866f9aceb4398acd569ca4d5c2ede15d4a1a3"
     }
   }
 }

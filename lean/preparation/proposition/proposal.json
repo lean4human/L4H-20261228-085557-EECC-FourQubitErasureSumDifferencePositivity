@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "four-qubit state",
+      "id": "space",
+      "lean_fragment": "abbrev FourQubitIndex := Fin 4 → Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every four-qubit state",
+      "id": "state",
+      "lean_fragment": "∀ ρ : FourQubitMatrix, ρ.PosSemidef → ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_2(\\rho)",
+      "id": "double",
+      "lean_fragment": "erasureSum 2 ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_1(\\rho)",
+      "id": "single",
+      "lean_fragment": "erasureSum 1 ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_2(\\rho) - T_1(\\rho) \\succeq 0",
+      "id": "order",
+      "lean_fragment": "(erasureSum 2 ρ - erasureSum 1 ρ).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
+  "reading": {
+    "en": {
+      "contribution": "The formulation specifies the row and column indices of each partial trace and compares the two sums on the same input.",
+      "credit": "Vats posed the positivity problem and computed a conditional witness. Later results on the single-site sum resolve a separate spectral question.",
+      "motivation": "Discarding more sites removes correlations but also inserts more copies of the identity. Can the resulting sum ever decrease in some direction?",
+      "statement": "For every four-qubit density matrix $\\rho$, does the sum of the six two-site erasures dominate the sum of the four one-site erasures in positive semidefinite order, $T_2(\\rho)-T_1(\\rho)\\succeq 0$?",
+      "title": "Positivity of the difference of two-site and one-site erasure sums on four qubits"
+    },
+    "zh": {
+      "contribution": "形式化逐项指定偏迹中使用的行、列指标，并对同一输入比较两种擦除之和。",
+      "credit": "Vats 提出正性问题，并计算了在正性成立时可用的纠缠见证。后续工作解决了单点擦除之和的另一个谱问题。",
+      "motivation": "多擦除一个位置会丢失相关性，也会补入更多恒等因子。把结果相加后，某个方向上的二次型会变小吗？",
+      "statement": "对任意四量子比特密度矩阵 $\\rho$，六种双点擦除的结果之和是否在半正定序下大于或等于四种单点擦除的结果之和，即 $T_2(\\rho)-T_1(\\rho)\\succeq 0$？",
+      "title": "四量子比特双点与单点擦除算子和之差的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-085557-EECC-FourQubitErasureSumDifferencePositivity",
+  "review_scope": {
+    "boundary_cases": "The zero matrix is excluded as input by trace one. A mismatch on any erased site sets the entry to zero. With no erased sites the unique empty assignment recovers the input. The maximally mixed state gives scalar multiples of the identity with factors three halves and one half respectively for double and single erasures.",
+    "correspondence": {
+      "conclusion": "Positive semidefiniteness is imposed on the double erasure sum minus the single erasure sum for the same density matrix. This tests all directions, with equality allowed.",
+      "correspondence": "Relabel the four source sites in their original order starting at zero. Subsets of size two enumerate the six unordered pairs once. Subsets of size one enumerate the four individual sites. Each sum over bit assignments has one term per traced basis vector. No scalar factor is introduced. Conversely every density matrix in the Lean domain is a state in this basis. Positivity on states also gives positivity on arbitrary positive matrices by scaling a nonzero matrix by its strictly positive trace and using linearity. Zero maps to zero.",
+      "definitions": "A matrix index is a function from four sites to two basis labels. For a fixed erased set, the identity forces the row and column labels there to agree. On agreement the sum runs over all assignments on precisely that subtype. Each assignment overwrites both indices on the erased sites and leaves all other sites fixed. This is the ordinary partial trace with identity reinserted.",
+      "hypotheses": "All complex positive semidefinite matrices with trace one on the sixteen dimensional register are admitted. No assumptions on the rank, separability or purity are used. The erasure maps act on the register alone.",
+      "reviewer": "site-review-TQDlFOcOLbWU6l4jZAI_VwTftSJ3ne7r0shlKWlGlxA",
+      "scope": "The entire ordinary positivity conjecture. There is no auxiliary identity channel in this assertion. Failure of complete positivity does not by itself answer it.",
+      "source_statement": "The named conjecture in Section 4 compares the two sums defined in the introduction. The following numerical observation is explicitly inconclusive. The theorem below it evaluates a different property and the remark retains the positivity hypothesis."
+    },
+    "dependencies": "Mathlib supplies finite function types, fixed-cardinality subsets, complex matrices, trace and positive semidefiniteness. Both erasure sums are defined here.",
+    "domains": "Complex matrices indexed by all binary strings of length four, finite sets of sites, binary assignments and positive semidefinite order.",
+    "nonvacuity": "The projector on the all-zero string has trace one and is positive semidefinite. For a basis string of weight zero, one, two or more, a diagonal entry counts exactly the erased subsets containing its support. The difference is two at weights zero and one, one at weight two and zero at higher weights. The zero eigenvalues show why the order allows equality.",
+    "preparer": "site-publication-c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
+    "reviewer": "site-review-TQDlFOcOLbWU6l4jZAI_VwTftSJ3ne7r0shlKWlGlxA",
+    "source_sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394",
+    "target_digest": "5964d887b88e93cb2b861997469866f9aceb4398acd569ca4d5c2ede15d4a1a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jagrit Vats"
+    ],
+    "locator": "Section 4, Conjecture 4.1 on positivity, paper.tex lines 163 to 167",
+    "path": "README.md",
+    "prior_credit": "Vats proved a two-site spectral comparison and computed the decomposition threshold of the Choi matrix. Zhang and Cui treated four-qubit output majorization. Balfagón established a single-block replacement bound with a stability term. Each of the latter two works covers the separate single-site spectral bound.",
+    "revision": "c778af34ab0fd5dd871ccf3ad6a2644b9088b1fd",
+    "sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394"
+  },
+  "source_digest": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394",
+  "sources": {
+    "README.md": {
+      "sha256": "4143442762138b45ab6734dc287cd88c665574c322d439b674066db6c2180394"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped ComplexOrder\n\nabbrev FourQubitIndex := Fin 4 → Fin 2\nabbrev FourQubitMatrix := Matrix FourQubitIndex FourQubitIndex ℂ\n\ndef eraseInsert (x : FourQubitIndex) (S : Finset (Fin 4)) (b : S → Fin 2) :\n    FourQubitIndex :=\n  fun i => if h : i ∈ S then b ⟨i, h⟩ else x i\n\nnoncomputable def eraseSites (ρ : FourQubitMatrix) (S : Finset (Fin 4)) :\n    FourQubitMatrix :=\n  Matrix.of fun x y =>\n    if ∀ i ∈ S, x i = y i then\n      ∑ b : S → Fin 2, ρ (eraseInsert x S b) (eraseInsert y S b)\n    else 0\n\nnoncomputable def erasureSum (m : ℕ) (ρ : FourQubitMatrix) : FourQubitMatrix :=\n  ∑ S ∈ Finset.univ.powersetCard m, eraseSites ρ S\n\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : FourQubitMatrix, ρ.PosSemidef → ρ.trace = 1 →\n    (erasureSum 2 ρ - erasureSum 1 ρ).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "5964d887b88e93cb2b861997469866f9aceb4398acd569ca4d5c2ede15d4a1a3"
+  },
+  "target_id": "proposition"
+}
